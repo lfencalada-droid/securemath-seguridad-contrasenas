@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratorio interactivo de seguridad de contraseñas. Proyecto de Modelos Discretos, ESPE.">
+    <title>SecureMath | Laboratorio de contraseñas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#inicio" data-page="inicio">
+                <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3.5 6.5v5c0 4.5 3.6 7.8 8.5 9.5 4.9-1.7 8.5-5 8.5-9.5v-5L12 3Z"/><path d="m8 12 2.5 2.5 5.5-5.5"/></svg></span>
+                <span>Secure<span class="brand-blue">Math</span><small>LABORATORIO DIGITAL</small></span>
+            </a>
+            <button class="menu-toggle secondary" id="menu-toggle" aria-expanded="false" aria-controls="nav">Menú</button>
+            <nav id="nav" aria-label="Navegación principal">
+                <a href="#inicio" data-page="inicio">Inicio</a>
+                <a href="#conteo" data-page="conteo">Conteo</a>
+                <a href="#probabilidad" data-page="probabilidad">Probabilidad</a>
+                <a href="#complejidad" data-page="complejidad">Complejidad</a>
+                <a href="#resultados" data-page="resultados">Resultados</a>
+            </nav>
+            <button class="secondary help-button" id="help-open">Cómo usar</button>
+        </div>
+    </header>
+
+    <main id="contenido" class="container">
+        <section class="page" id="inicio" aria-labelledby="home-title">
+            <div class="hero">
+                <div class="hero-copy">
+                    <span class="eyebrow"><span class="dot"></span> ESPE · Proyecto Unidad 2</span>
+                    <h1 id="home-title" tabindex="-1">La seguridad empieza<br>con las <em>matemáticas.</em></h1>
+                    <p>Compara tres políticas de contraseñas, calcula sus probabilidades y descubre cuánto costaría una búsqueda exhaustiva.</p>
+                    <div class="actions"><a class="button" href="#conteo" data-page="conteo">Comenzar análisis <span aria-hidden="true">→</span></a><button class="secondary" data-help>Ver instrucciones</button></div>
+                    <div class="hero-meta">Conteo <span>·</span> Probabilidad <span>·</span> Complejidad</div>
+                </div>
+                <figure class="hero-photo">
+                    <img src="assets/seguridad.jpg" alt="Candado metálico junto a una computadora portátil sobre un escritorio iluminado">
+                    <figcaption><span class="photo-icon">✓</span><span><strong>Protección digital</strong><small>Analizar antes de decidir</small></span></figcaption>
+                </figure>
+            </div>
+            <div class="section-heading"><div><span class="eyebrow">EL CASO DE ESTUDIO</span><h2>Tres políticas de contraseñas</h2></div><p>Selecciona una para comenzar.</p></div>
+            <div class="policy-grid">
+                <button class="policy-card" data-start="A"><span class="policy-icon">#</span><span class="policy-text"><small>POLÍTICA A</small><strong>PIN de 6 dígitos</strong><span>10 símbolos · Con repetición</span></span><span class="arrow">→</span></button>
+                <button class="policy-card" data-start="B"><span class="policy-icon">Aa</span><span class="policy-text"><small>POLÍTICA B</small><strong>8 letras minúsculas</strong><span>26 símbolos · Con repetición</span></span><span class="arrow">→</span></button>
+                <button class="policy-card" data-start="C"><span class="policy-icon">A1</span><span class="policy-text"><small>POLÍTICA C</small><strong>10 caracteres</strong><span>62 símbolos · Al menos un dígito</span></span><span class="arrow">→</span></button>
+            </div>
+            <div class="workflow"><strong>¿Cómo funciona?</strong><span><b>01</b> Elige una política</span><span><b>02</b> Pulsa calcular</span><span><b>03</b> Interpreta el resultado</span></div>
+        </section>
+
+        <section class="page" id="conteo" hidden aria-labelledby="count-title">
+            <div class="page-heading"><span class="eyebrow">01 / CONTEO</span><h1 id="count-title" tabindex="-1">¿Cuántas contraseñas existen?</h1><p>Descubre el tamaño del espacio de búsqueda usando la regla del producto, las variaciones y el complemento.</p></div>
+            <div class="workspace">
+                <form class="panel" id="count-form">
+                    <div class="panel-heading"><span class="step">1</span><h2>Configura el cálculo</h2></div>
+                    <label for="count-policy">Selecciona una política</label>
+                    <select id="count-policy"><option value="A">A — PIN de 6 dígitos</option><option value="B">B — 8 letras minúsculas</option><option value="C">C — 10 caracteres mixtos</option></select>
+                    <p class="field-help" id="count-description"></p>
+                    <label class="check" id="repeat-label"><input id="no-repeat" type="checkbox"> Prohibir dígitos repetidos en A</label>
+                    <button class="button full" type="submit">Calcular combinaciones <span>→</span></button>
+                    <button class="secondary full" type="button" data-compare="count">Comparar las tres políticas</button>
+                    <div class="hint"><strong>Qué debes observar</strong><p>Cuantas más combinaciones válidas, mayor será el espacio que se necesita recorrer.</p></div>
+                </form>
+                <div class="panel result-panel" aria-live="polite" id="count-result"><div class="empty"><span class="empty-icon">#</span><h2>Tu resultado aparecerá aquí</h2><p>Selecciona una política y pulsa «Calcular combinaciones» para ver la fórmula y el desarrollo.</p></div></div>
+            </div>
+            <div id="count-comparison" class="panel comparison" hidden></div>
+            <div class="bottom-nav"><a href="#inicio" data-page="inicio">← Inicio</a><a class="button" href="#probabilidad" data-page="probabilidad">Siguiente: probabilidad →</a></div>
+        </section>
+
+        <section class="page" id="probabilidad" hidden aria-labelledby="prob-title">
+            <div class="page-heading"><span class="eyebrow">02 / PROBABILIDAD</span><h1 id="prob-title" tabindex="-1">¿Qué tan probable es acertar?</h1><p>Calcula el riesgo bajo un modelo uniforme con intentos diferentes, sin ejecutar ataques reales.</p></div>
+            <div class="workspace">
+                <form class="panel" id="prob-form">
+                    <div class="panel-heading"><span class="step">2</span><h2>Configura los intentos</h2></div>
+                    <label for="prob-policy">Selecciona una política</label>
+                    <select id="prob-policy"><option value="A">A — PIN de 6 dígitos</option><option value="B">B — 8 letras minúsculas</option><option value="C">C — 10 caracteres mixtos</option></select>
+                    <label for="attempts">Intentos distintos</label>
+                    <input id="attempts" type="number" min="1" max="1000000000" step="1" value="1000" required>
+                    <div class="presets"><button type="button" class="chip" data-attempts="5">5 intentos</button><button type="button" class="chip" data-attempts="1000">1.000 intentos</button></div>
+                    <label class="check"><input type="checkbox" id="block"> Activar bloqueo tras 5 fallos</label>
+                    <button class="button full" type="submit">Calcular probabilidad →</button>
+                    <button class="secondary full" type="button" data-compare="prob">Comparar las tres políticas</button>
+                </form>
+                <div class="panel result-panel" id="prob-result" aria-live="polite"><div class="empty"><span class="empty-icon">%</span><h2>Tu resultado aparecerá aquí</h2><p>Prueba con 1.000 intentos y luego activa el bloqueo para comparar el riesgo.</p></div></div>
+            </div>
+            <div class="panel comparison" id="prob-comparison" hidden></div>
+            <div class="panel common-panel"><div><span class="eyebrow">FACTOR HUMANO</span><h2>Contraseñas comunes</h2><p>La guía indica que el 20 % de los usuarios utiliza una contraseña de una lista de 10.000 claves comunes. ¿Qué pasa si se comprueba la lista completa?</p><button class="button" id="common-button" aria-expanded="false" aria-controls="common-result">Mostrar respuesta</button></div><div id="common-result" class="common-result" hidden aria-live="polite"><span class="metric">20 %</span><strong>Probabilidad de compromiso</strong><p>P = 0,20 × 1 + 0,80 × 0 = 0,20. El 20 % utiliza una clave de la lista; el resto no pertenece a ella.</p></div></div>
+            <div class="bottom-nav"><a href="#conteo" data-page="conteo">← Conteo</a><a class="button" href="#complejidad" data-page="complejidad">Siguiente: complejidad →</a></div>
+        </section>
+
+        <section class="page" id="complejidad" hidden aria-labelledby="time-title">
+            <div class="page-heading"><span class="eyebrow">03 / COMPLEJIDAD</span><h1 id="time-title" tabindex="-1">¿Cuánto tardaría la fuerza bruta?</h1><p>Estima el tiempo máximo de búsqueda a partir del número de candidatos y la velocidad hipotética de comprobación.</p></div>
+            <div class="workspace">
+                <form class="panel" id="time-form">
+                    <div class="panel-heading"><span class="step">3</span><h2>Configura la velocidad</h2></div>
+                    <label for="time-policy">Selecciona una política</label><select id="time-policy"><option value="A">A — PIN de 6 dígitos</option><option value="B">B — 8 letras minúsculas</option><option value="C" selected>C — 10 caracteres mixtos</option></select>
+                    <label for="speed">Intentos por segundo</label><input id="speed" type="number" min="1" max="1000000000000000" step="1" value="1000000000" required>
+                    <button type="button" class="chip" id="default-speed">Usar 10⁹ intentos/s (guía)</button>
+                    <button type="submit" class="button full">Calcular tiempo máximo →</button><button type="button" class="secondary full" data-compare="time">Comparar las tres políticas</button>
+                    <div class="hint"><strong>Supuestos del modelo</strong><p>Una comprobación por candidato, sin repeticiones, sin pausas ni bloqueo. Año de 365 días.</p></div>
+                </form>
+                <div class="panel result-panel" id="time-result" aria-live="polite"><div class="empty"><span class="empty-icon">◷</span><h2>Tu resultado aparecerá aquí</h2><p>Pulsa calcular para ver el tiempo máximo en segundos, días y años.</p></div></div>
+            </div>
+            <div class="panel comparison" id="time-comparison" hidden></div>
+            <div class="panel growth-panel"><span class="eyebrow">CRECIMIENTO EXPONENCIAL</span><h2>¿Qué pasa si aumentamos la longitud?</h2><p>Agregar un carácter aumenta el espacio de búsqueda; cambiar la contraseña cada mes sin aumentar su longitud no modifica por sí mismo el número de combinaciones.</p><button class="secondary" id="growth-button" aria-expanded="false" aria-controls="growth-result">Ver ejemplo con la política C</button><div id="growth-result" hidden></div></div>
+            <div class="bottom-nav"><a href="#probabilidad" data-page="probabilidad">← Probabilidad</a><a class="button" href="#resultados" data-page="resultados">Ver resultados finales →</a></div>
+        </section>
+
+        <section class="page" id="resultados" hidden aria-labelledby="results-title">
+            <div class="page-heading"><span class="eyebrow">04 / RESULTADOS</span><h1 id="results-title" tabindex="-1">De los números a una decisión.</h1><p>Comparación final con 1.000 intentos distintos y una velocidad de 10⁹ intentos por segundo, como establece la guía.</p></div>
+            <div id="summary-cards" class="summary-grid"></div>
+            <div class="panel comparison" id="summary-table"></div>
+            <div class="panel chart-panel"><div class="section-heading"><div><h2>Espacio de búsqueda</h2><p>Escala logarítmica base 10</p></div></div><div id="chart"></div><p class="field-help">Cada unidad de la escala representa un factor de 10 en la cantidad de contraseñas.</p></div>
+            <article class="recommendation"><span class="eyebrow">RECOMENDACIÓN TÉCNICA</span><h2>Adoptar la política C, con controles adicionales.</h2><p>Entre las tres opciones, C ofrece el mayor número de claves válidas y la menor probabilidad de acierto aleatorio. A la velocidad fijada, su búsqueda exhaustiva alcanza aproximadamente 22 años, frente a unos 209 segundos en B y 0,001 segundos en A.</p><p>La empresa debe limitar intentos fallidos, rechazar contraseñas comunes, utilizar almacenamiento con hash y sal adecuados y complementar la contraseña con autenticación multifactor. Los tiempos son estimaciones teóricas, no garantías de seguridad.</p></article>
+            <div class="bottom-nav"><a href="#complejidad" data-page="complejidad">← Complejidad</a><button class="secondary" id="print-results">Imprimir / guardar PDF</button><a class="button" href="#inicio" data-page="inicio">Volver al inicio →</a></div>
+        </section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-inner"><div><strong>SecureMath</strong><p>Proyecto académico · Modelos Discretos para Ingeniería (B)</p></div><div><strong>Limber Fabian Encalada Rodriguez<br>Nelson Joel Beltrán Beltrán</strong><p>ESPE · Tercer nivel · NRC 37344 · 15 de diciembre de 2026</p><p>Docente: Ing. Esteban Gonzabay Jimenez Mgtr.</p></div></div></footer>
+    <dialog id="help-dialog"><div class="dialog-header"><span class="eyebrow">GUÍA RÁPIDA</span><button class="secondary" id="help-close" aria-label="Cerrar instrucciones">✕</button></div><h2>Cómo utilizar SecureMath</h2><ol class="help-steps"><li><strong>Conteo:</strong> elige una política y pulsa calcular. En A, activa la casilla para ver qué ocurre sin repetición.</li><li><strong>Probabilidad:</strong> selecciona A y 1.000 intentos. Calcula, activa el bloqueo y vuelve a calcular.</li><li><strong>Complejidad:</strong> selecciona C, conserva 10⁹ intentos/s y pulsa calcular.</li><li><strong>Resultados:</strong> consulta la tabla, gráfico y recomendación. Puedes imprimirlos.</li></ol><p class="hint">Las herramientas usan modelos matemáticos. No se solicitan contraseñas reales ni se realizan ataques.</p><button class="button full" id="help-start">Entendido, comenzar →</button></dialog>
+</body>
+</html>
